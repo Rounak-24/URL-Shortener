@@ -13,8 +13,8 @@ const generateNewShortURL = asyncHandler(async (req,res)=>{
     }
 
     const findURL = await URL.findOne({redirectedURL:url})
-    if(findURL) return res.status(401).json(
-        new ApiError(401,"URL has been shortened previously!")
+    if(findURL) return res.status(409).json(
+        new ApiError(409,"URL has been shortened previously!")
     )
 
     const shortId = nanoid(8)
